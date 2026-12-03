@@ -120,6 +120,16 @@ export const resumeProjects = [
 // Featured projects shown at the top of the Projects page.
 export const projects = [
   {
+    title: "Time Travel Projection",
+    year: "2026",
+    kind: "Interactive 3D · Immersive projection",
+    repo: "TimeTravelProjection",
+    demo: "/time-travel",
+    description:
+      "Explore the same city across three eras. I designed the Present city in Unity with ProBuilder and integrated the Past and Future environments made by my teammates.",
+    tags: ["Unity", "ProBuilder", "C#", "WebGL"],
+  },
+  {
     title: "AWS SATv2 Findings Assistant",
     year: "2026",
     kind: "Security tooling · CLI",

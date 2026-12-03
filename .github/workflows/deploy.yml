@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -26,7 +27,13 @@ jobs:
         run: npm ci
 
       - name: Build site
-        run: npm run build
+        run: |
+          npm run build
+          test -s dist/time-travel/index.html
+          test -s "dist/time-travel/Build/Web Portfolio.wasm.unityweb"
+          test -s "dist/time-travel/Build/Web Portfolio.data.unityweb"
+          test -s "dist/time-travel/Build/Web Portfolio.framework.js.unityweb"
+          test -s "dist/time-travel/Build/Web Portfolio.loader.js"
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -39,7 +46,7 @@ jobs:
       # ("resume", ...) so https://adithyavadivel.me/resume serves real HTML. They are
       # excluded from the sync so --delete doesn't remove them.
       - name: Sync dist to S3
-        run: aws s3 sync dist/ s3://$S3_BUCKET_NAME --delete --exclude "resume" --exclude "projects" --exclude "contact"
+        run: aws s3 sync dist/ s3://$S3_BUCKET_NAME --delete --exclude "resume" --exclude "projects" --exclude "contact" --exclude "time-travel"
 
       - name: Upload prerendered pages at clean URLs
         run: |
@@ -47,6 +54,12 @@ jobs:
             aws s3 cp "dist/$page.html" "s3://$S3_BUCKET_NAME/$page" \
               --content-type "text/html; charset=utf-8"
           done
+
+      - name: Upload the Unity demo at its clean URL
+        run: |
+          aws s3 cp dist/time-travel/index.html "s3://$S3_BUCKET_NAME/time-travel" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
 
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id $CLOUDFRONT_DISTRIBUTION_ID --paths "/*"

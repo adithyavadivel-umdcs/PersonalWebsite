@@ -45,6 +45,11 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
+              {project.demo && (
+                <a className="project-link" href={project.demo}>
+                  Play browser demo <ArrowIcon />
+                </a>
+              )}
               {project.repo && (
                 <a
                   className="project-link"
