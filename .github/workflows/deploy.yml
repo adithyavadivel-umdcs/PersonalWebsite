@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,6 +29,14 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Fetch the published Unity WebGL build
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/adithyavadivel-umdcs/TimeTravelProjection/releases/download/portfolio-web/portfolio-web.zip \
+            --output "$RUNNER_TEMP/portfolio-web.zip"
+          unzip -o -q "$RUNNER_TEMP/portfolio-web.zip" -d public/time-travel
+          find public/time-travel/Build -type f -exec touch {} +
 
       - name: Build site
         run: |
