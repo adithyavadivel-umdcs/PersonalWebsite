@@ -48,6 +48,18 @@ export const experiences = [
     ],
   },
   {
+    company: "University of Maryland - A. James Clark School of Engineering",
+    role: "Undergraduate Teaching Assistant",
+    employmentType: "Part-Time",
+    location: "College Park, MD",
+    dates: "Sep 2026 - Dec 2026",
+    bullets: [
+      "Led a weekly discussion section of 20 students, reviewing lecture material and working through examples to reinforce core science and technology concepts.",
+      "Graded assignments and gave written feedback to help students understand mistakes and improve on later work.",
+      "Kept regular communication with students through email and office hours, answering questions and keeping them updated on course deadlines.",
+    ],
+  },
+  {
     company: "U.S. Centers for Medicare & Medicaid Services (CMS)",
     role: "Data Analyst Intern",
     healthcare: true,
