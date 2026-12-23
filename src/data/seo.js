@@ -4,29 +4,29 @@ export const SITE_URL = "https://adithyavadivel.me";
 
 export const pageMeta = {
   "/": {
-    title: "Adithya Vadivel | CS & Data Science Student, Software Developer",
+    title: "Adithya Vadivel",
     description:
       "Adithya Vadivel is a Computer Science and Data Science student at the University of Maryland and a Software Developer Intern at CMS, building healthcare and cloud software.",
   },
   "/resume": {
-    title: "Resume | Adithya Vadivel",
+    title: "Resume · Adithya Vadivel",
     description:
       "Resume of Adithya Vadivel: software development and data analyst internships at CMS, DevOps at RAINN, research at Northeastern University, skills, and certifications.",
   },
   "/projects": {
-    title: "Projects | Adithya Vadivel",
+    title: "Projects · Adithya Vadivel",
     description:
       "Projects by Adithya Vadivel, including the AWS SATv2 Findings Assistant, ChoirMap AI, and this React portfolio, plus a browsable list of GitHub repositories.",
   },
   "/contact": {
-    title: "Contact | Adithya Vadivel",
+    title: "Contact · Adithya Vadivel",
     description:
       "Contact Adithya Vadivel about internships, research opportunities, and software projects. Email, GitHub, LinkedIn, and resume download.",
   },
 };
 
 export const notFoundMeta = {
-  title: "Page not found | Adithya Vadivel",
+  title: "Page not found · Adithya Vadivel",
   description: pageMeta["/"].description,
 };
 

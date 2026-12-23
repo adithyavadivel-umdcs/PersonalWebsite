@@ -37,25 +37,13 @@
 }
 
 .brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 36px;
   height: 36px;
-  border-radius: 11px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
-    conic-gradient(from var(--angle), var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1)) border-box;
-  animation: spin-angle 5s linear infinite;
   transition: transform 300ms var(--ease);
 }
 .brand:hover .brand-mark {
-  transform: rotate(-8deg) scale(1.06);
+  transform: rotate(-6deg);
 }
 
 .brand-name {

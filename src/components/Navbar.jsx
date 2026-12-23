@@ -52,7 +52,7 @@ export default function Navbar() {
     <header className="nav" ref={headerRef}>
       <div className="nav-inner">
         <Link to="/" className="brand" aria-label="Adithya Vadivel, home">
-          <span className="brand-mark" aria-hidden="true">AV</span>
+          <img className="brand-mark" src="/favicon.svg" alt="" width="36" height="36" />
           <span className="brand-name">Adithya Vadivel</span>
         </Link>
 
